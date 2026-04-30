@@ -1,0 +1,1951 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Системный аккаунтинг клиентов QSOFT</title>
+    <style>
+        /* ─────────────────────────────────────────
+           СБРОС И БАЗОВЫЕ СТИЛИ
+           ───────────────────────────────────────── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blue: #1B2A4A;
+            --blue-light: #2A4070;
+            --yellow: #F5C518;
+            --yellow-dark: #D4A800;
+            --green: #1A3A2A;
+            --green-light: #2D6B4E;
+            --orange: #E8750A;
+            --orange-light: #FF9A3C;
+            --red: #8B0000;
+            --red-light: #C62828;
+            --purple: #3D1A6E;
+            --purple-light: #6A1B9A;
+            --gray: #2D2D2D;
+            --gray-light: #3A3A3A;
+            --black: #111111;
+            --white: #FFFFFF;
+            --text: #E0E0E0;
+            --text-muted: #9E9E9E;
+            --bg: #0A0A0A;
+            --card-bg: #1A1A1A;
+            --border: #333333;
+            --gold: #FFD700;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ─────────────────────────────────────────
+           НАВИГАЦИЯ
+           ───────────────────────────────────────── */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+        }
+
+        .nav-inner {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 8px 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 8px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--white);
+            background: var(--gray);
+        }
+
+        /* ─────────────────────────────────────────
+           HERO СЕКЦИЯ
+           ───────────────────────────────────────── */
+        .hero {
+            padding: 120px 24px 60px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--blue) 0%, var(--bg) 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--yellow);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: left;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+        }
+
+        .hero-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--yellow);
+            transform: translateY(-2px);
+        }
+
+        .hero-card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .hero-card .label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .hero-card .desc {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* ─────────────────────────────────────────
+           СЕКЦИИ
+           ───────────────────────────────────────── */
+        .section {
+            padding: 80px 24px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .tag-blue { background: var(--blue); color: var(--white); }
+        .tag-yellow { background: var(--yellow); color: var(--black); }
+        .tag-green { background: var(--green-light); color: var(--white); }
+        .tag-orange { background: var(--orange); color: var(--white); }
+        .tag-red { background: var(--red-light); color: var(--white); }
+        .tag-purple { background: var(--purple); color: var(--white); }
+        .tag-gray { background: var(--gray); color: var(--white); }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        /* ─────────────────────────────────────────
+           КАРТА ПРОЕКТА (6 ЗОН)
+           ───────────────────────────────────────── */
+        .zones-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+            overflow-x: auto;
+        }
+
+        @media (max-width: 1200px) {
+            .zones-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .zones-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .zone {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            min-width: 200px;
+        }
+
+        .zone-header {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+        }
+
+        .zone-header.blue { background: var(--blue); }
+        .zone-header.yellow { background: var(--yellow-dark); color: var(--black); }
+        .zone-header.orange { background: var(--orange); }
+        .zone-header.purple { background: var(--purple); }
+        .zone-header.green { background: var(--green-light); }
+        .zone-header.black { background: var(--black); border-bottom: 1px solid var(--border); }
+
+        .zone-items {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .zone-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .zone-item:hover {
+            border-color: var(--border);
+            transform: translateX(4px);
+        }
+
+        .zone-item.blue { background: rgba(27, 42, 74, 0.4); }
+        .zone-item.yellow { background: rgba(245, 197, 24, 0.1); color: var(--yellow); }
+        .zone-item.green { background: rgba(45, 107, 78, 0.3); }
+        .zone-item.orange { background: rgba(232, 117, 10, 0.2); }
+        .zone-item.purple { background: rgba(61, 26, 110, 0.4); }
+        .zone-item.red { background: rgba(139, 0, 0, 0.3); }
+        .zone-item.black { background: rgba(255, 255, 255, 0.03); }
+
+        .zone-item .item-icon {
+            margin-right: 6px;
+        }
+
+        .zone-item .item-sub {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .zone-arrow {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 18px;
+            padding: 4px 0;
+        }
+
+        /* ─────────────────────────────────────────
+           ЖИЗНЕННЫЙ ПУТЬ КЛИЕНТА
+           ───────────────────────────────────────── */
+        .journey-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .journey-table th,
+        .journey-table td {
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            text-align: center;
+            min-width: 160px;
+        }
+
+        .journey-table thead th {
+            background: var(--purple);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .journey-table .row-header {
+            background: var(--gray);
+            color: var(--white);
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: left;
+            min-width: 140px;
+        }
+
+        .journey-table .cell-blue { background: rgba(27, 42, 74, 0.5); }
+        .journey-table .cell-green { background: rgba(45, 107, 78, 0.3); }
+        .journey-table .cell-yellow { background: rgba(245, 197, 24, 0.1); }
+        .journey-table .cell-orange { background: rgba(232, 117, 10, 0.15); }
+
+        /* ─────────────────────────────────────────
+           СТАТУСЫ CRM
+           ───────────────────────────────────────── */
+        .statuses-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dot-gray { background: #9E9E9E; }
+        .dot-yellow { background: var(--yellow); }
+        .dot-orange { background: var(--orange); }
+        .dot-green { background: #4CAF50; }
+        .dot-blue { background: #2196F3; }
+        .dot-purple { background: #9C27B0; }
+        .dot-red { background: #F44336; }
+        .dot-gold { background: var(--gold); }
+        .dot-black { background: #424242; }
+
+        /* ─────────────────────────────────────────
+           ПРОФИЛЬ КЛИЕНТА
+           ───────────────────────────────────────── */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .profile-block {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .profile-block-header {
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--white);
+        }
+
+        .profile-block-header.blue { background: var(--blue); }
+        .profile-block-header.yellow { background: var(--yellow-dark); color: var(--black); }
+        .profile-block-header.orange { background: var(--orange); }
+        .profile-block-header.green { background: var(--green-light); }
+
+        .profile-block-body {
+            padding: 16px 20px;
+        }
+
+        .profile-field {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+        }
+
+        .profile-field:last-child {
+            border-bottom: none;
+        }
+
+        .profile-field .field-label {
+            color: var(--text-muted);
+            min-width: 140px;
+            font-size: 12px;
+        }
+
+        .profile-field .field-value {
+            color: var(--text);
+            flex: 1;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-family: inherit;
+            min-height: 32px;
+        }
+
+        /* ─────────────────────────────────────────
+           СЦЕНАРИИ СООБЩЕНИЙ
+           ───────────────────────────────────────── */
+        .matrix-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        .matrix-table th {
+            padding: 12px 16px;
+            background: var(--purple);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .matrix-table td {
+            padding: 10px 16px;
+            background: var(--card-bg);
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scenario-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .scenario-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .scenario-header {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+        }
+
+        .scenario-header.blue { background: var(--blue); }
+        .scenario-header.yellow { background: var(--yellow-dark); color: var(--black); }
+        .scenario-header.green { background: var(--green-light); }
+        .scenario-header.orange { background: var(--orange); }
+        .scenario-header.purple { background: var(--purple); }
+
+        .scenario-body {
+            padding: 20px;
+        }
+
+        .scenario-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .scenario-template {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-line;
+            margin-bottom: 16px;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .scenario-works {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .scenario-works .work-item {
+            font-size: 12px;
+            color: #81C784;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* ─────────────────────────────────────────
+           БИБЛИОТЕКА МАТЕРИАЛОВ
+           ───────────────────────────────────────── */
+        .lib-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        .lib-table th {
+            padding: 12px 16px;
+            background: var(--green-light);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .lib-table td {
+            padding: 10px 16px;
+            background: var(--card-bg);
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .card-template {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 600px;
+        }
+
+        .card-template h4 {
+            color: var(--white);
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .card-template .tmpl-field {
+            display: flex;
+            align-items: flex-start;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+            gap: 8px;
+        }
+
+        .card-template .tmpl-icon {
+            flex-shrink: 0;
+            width: 24px;
+        }
+
+        .card-template .tmpl-label {
+            color: var(--text-muted);
+            min-width: 100px;
+        }
+
+        .card-template .tmpl-value {
+            color: var(--text);
+            flex: 1;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 2px;
+        }
+
+        /* ─────────────────────────────────────────
+           ИИ-АГЕНТЫ
+           ───────────────────────────────────────── */
+        .agents-priority-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        .agents-priority-table th {
+            padding: 12px 16px;
+            background: var(--red-light);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .agents-priority-table td {
+            padding: 10px 16px;
+            background: var(--card-bg);
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .agent-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .agent-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-2px);
+        }
+
+        .agent-header {
+            padding: 16px 20px;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .agent-header .priority-badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .agent-body {
+            padding: 20px;
+        }
+
+        .agent-field {
+            margin-bottom: 12px;
+        }
+
+        .agent-field-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .agent-field-value {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text);
+        }
+
+        .agent-effect {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 13px;
+            color: #81C784;
+            font-weight: 600;
+        }
+
+        /* ─────────────────────────────────────────
+           МЕТРИКИ
+           ───────────────────────────────────────── */
+        .metrics-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        .metrics-table th {
+            padding: 12px 16px;
+            background: var(--blue);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .metrics-table td {
+            padding: 10px 16px;
+            background: var(--card-bg);
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .metrics-table td.goal {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+
+        /* ─────────────────────────────────────────
+           RACI
+           ───────────────────────────────────────── */
+        .raci-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 4px;
+            margin-bottom: 48px;
+        }
+
+        .raci-table th {
+            padding: 12px 16px;
+            background: var(--purple);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 8px;
+            text-align: left;
+        }
+
+        .raci-table td {
+            padding: 10px 16px;
+            background: var(--card-bg);
+            font-size: 13px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .raci-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .raci-r { color: #4CAF50; font-weight: 700; }
+        .raci-a { color: var(--yellow); font-weight: 700; }
+        .raci-c { color: #2196F3; font-weight: 700; }
+        .raci-i { color: var(--text-muted); }
+
+        .raci-legend {
+            display: flex;
+            gap: 24px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* ─────────────────────────────────────────
+           БЭКЛОГ
+           ───────────────────────────────────────── */
+        .backlog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .backlog-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .backlog-column {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .backlog-col-header {
+            padding: 14px 20px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--white);
+        }
+
+        .backlog-col-header.yellow { background: var(--yellow-dark); color: var(--black); }
+        .backlog-col-header.orange { background: var(--orange); }
+        .backlog-col-header.green { background: var(--green-light); }
+
+        .backlog-items {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .backlog-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .backlog-item:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--yellow);
+        }
+
+        /* ─────────────────────────────────────────
+           ЧЕКЛИСТ
+           ───────────────────────────────────────── */
+        .checklist {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            max-width: 700px;
+        }
+
+        .checklist h4 {
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 13px;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-box {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 4px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ─────────────────────────────────────────
+           РАЗДЕЛИТЕЛЬ
+           ───────────────────────────────────────── */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border), transparent);
+            margin: 0 24px;
+        }
+
+        /* ─────────────────────────────────────────
+           FOOTER
+           ───────────────────────────────────────── */
+        .footer {
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ─────────────────────────────────────────
+           АДАПТИВНОСТЬ
+           ───────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .section-title { font-size: 28px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     НАВИГАЦИЯ
+     ═══════════════════════════════════════ -->
+<nav class="top-nav">
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">QSOFT <span>Аккаунтинг</span></a>
+        <ul class="nav-links">
+            <li><a href="#map">Карта</a></li>
+            <li><a href="#journey">Путь клиента</a></li>
+            <li><a href="#profile">Профиль</a></li>
+            <li><a href="#scenarios">Сценарии</a></li>
+            <li><a href="#library">Библиотека</a></li>
+            <li><a href="#agents">ИИ-агенты</a></li>
+            <li><a href="#metrics">Метрики</a></li>
+            <li><a href="#raci">RACI</a></li>
+            <li><a href="#backlog">Бэклог</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════ -->
+<section class="hero">
+    <h1>Системный аккаунтинг<br>клиентов <span>QSOFT</span></h1>
+    <p>Системно выстраивать долгосрочные отношения с клиентами для повышения лояльности и увеличения выручки</p>
+
+    <div class="hero-cards">
+        <a href="#map" class="hero-card">
+            <div class="icon">🗺️</div>
+            <div class="label">Карта проекта</div>
+            <div class="desc">6 зон воронки</div>
+        </a>
+        <a href="#journey" class="hero-card">
+            <div class="icon">🔄</div>
+            <div class="label">Жизненный путь</div>
+            <div class="desc">Статусы клиента</div>
+        </a>
+        <a href="#profile" class="hero-card">
+            <div class="icon">👤</div>
+            <div class="label">Профиль клиента</div>
+            <div class="desc">Шаблон карточки</div>
+        </a>
+        <a href="#scenarios" class="hero-card">
+            <div class="icon">✉️</div>
+            <div class="label">Сценарии</div>
+            <div class="desc">7 шаблонов сообщений</div>
+        </a>
+        <a href="#library" class="hero-card">
+            <div class="icon">📚</div>
+            <div class="label">Библиотека</div>
+            <div class="desc">Каталог контента</div>
+        </a>
+        <a href="#agents" class="hero-card">
+            <div class="icon">🤖</div>
+            <div class="label">ИИ-агенты</div>
+            <div class="desc">ТЗ на автоматизацию</div>
+        </a>
+        <a href="#metrics" class="hero-card">
+            <div class="icon">📊</div>
+            <div class="label">Метрики</div>
+            <div class="desc">KPI проекта</div>
+        </a>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     КАРТА ПРОЕКТА (6 ЗОН)
+     ═══════════════════════════════════════ -->
+<section class="section" id="map">
+    <div class="section-header">
+        <span class="section-tag tag-blue">Фрейм 2</span>
+        <h2 class="section-title">🗺️ Карта проекта</h2>
+        <p class="section-subtitle">6 зон клиентской воронки — от первого контакта до сделки</p>
+    </div>
+
+    <div class="zones-grid">
+        <!-- ЗОНА 1: ИСТОЧНИКИ -->
+        <div class="zone">
+            <div class="zone-header blue">1️⃣ Источники</div>
+            <div class="zone-items">
+                <div class="zone-item blue">
+                    <span class="item-icon">📡</span> Эфиры
+                    <span class="item-sub">Участники прямых эфиров</span>
+                </div>
+                <div class="zone-item blue">
+                    <span class="item-icon">🎤</span> Конференции
+                    <span class="item-sub">Участники конференций</span>
+                </div>
+                <div class="zone-item blue">
+                    <span class="item-icon">☕</span> Бизнес-завтраки
+                    <span class="item-sub">Участники завтраков</span>
+                </div>
+                <div class="zone-item blue">
+                    <span class="item-icon">💼</span> CRM / AMO
+                    <span class="item-sub">Старые контакты, лиды</span>
+                </div>
+                <div class="zone-item blue">
+                    <span class="item-icon">🌐</span> Входящие лиды
+                    <span class="item-sub">Сайт, реклама, рекомендации</span>
+                </div>
+                <div class="zone-item red">
+                    <span class="item-icon">⚡</span> Контакты тухнут!
+                    <span class="item-sub">Действовать в течение 3 дней</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЗОНА 2: ОБРАБОТКА -->
+        <div class="zone">
+            <div class="zone-header yellow">2️⃣ Обработка</div>
+            <div class="zone-items">
+                <div class="zone-item yellow">
+                    <span class="item-icon">1️⃣</span> Проверка канала
+                    <span class="item-sub">TG / email / телефон / premium</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">2️⃣</span> Поиск в CRM
+                    <span class="item-sub">Сделки, история, теги, комментарии</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">3️⃣</span> Ресерч компании
+                    <span class="item-sub">Домен → сайт → отрасль → продукты</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">4️⃣</span> Подбор полезности
+                    <span class="item-sub">Материал / кейс из библиотеки</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">5️⃣</span> Черновик сообщения
+                    <span class="item-sub">ИИ помогает или руками</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item green">
+                    <span class="item-icon">✅</span> Верификация человеком
+                    <span class="item-sub">Всегда! Без исключений</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item green">
+                    <span class="item-icon">📤</span> Отправка + UTM
+                    <span class="item-sub">Фиксация в CRM, метки на ссылки</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЗОНА 3: РЕАКЦИЯ -->
+        <div class="zone">
+            <div class="zone-header orange">3️⃣ Реакция</div>
+            <div class="zone-items">
+                <div class="zone-item green">
+                    <span class="item-icon">🟩</span> Интересно
+                    <span class="item-sub">→ Передать в продажу (Зона 5)</span>
+                </div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">🟨</span> Не сейчас
+                    <span class="item-sub">→ Уйти в утепление (Зона 4)</span>
+                </div>
+                <div class="zone-item orange">
+                    <span class="item-icon">🟧</span> Нет ответа
+                    <span class="item-sub">→ Уйти в утепление (Зона 4)</span>
+                </div>
+                <div class="zone-item blue">
+                    <span class="item-icon">🔵</span> Кликнул по ссылке
+                    <span class="item-sub">→ Сигнал интереса! Повысить приоритет</span>
+                </div>
+                <div class="zone-item red">
+                    <span class="item-icon">🟥</span> Отказ
+                    <span class="item-sub">→ Архив + база знаний</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЗОНА 4: УТЕПЛЕНИЕ -->
+        <div class="zone">
+            <div class="zone-header purple">4️⃣ Утепление</div>
+            <div class="zone-items">
+                <div class="zone-item purple">
+                    <span class="item-icon">🗂️</span> Сегментация
+                    <span class="item-sub">Отрасль / роль / источник / стадия</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item purple">
+                    <span class="item-icon">📚</span> Контентное касание
+                    <span class="item-sub">Кейс, статья, тезисы эфира</span>
+                </div>
+                <div class="zone-item purple">
+                    <span class="item-icon">🎯</span> Событийное касание
+                    <span class="item-sub">Бизнес-завтрак, эфир, конференция</span>
+                </div>
+                <div class="zone-item purple">
+                    <span class="item-icon">🤝</span> Экспертное касание
+                    <span class="item-sub">Исследование, вопрос-комплимент</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item orange">
+                    <span class="item-icon">📊</span> Трекинг UTM
+                    <span class="item-sub">Клики, переходы, открытия</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item orange">
+                    <span class="item-icon">🏦</span> Social Debt
+                    <span class="item-sub">Счётчик полезностей (цель: 3+)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЗОНА 5: ПРОДАЖА -->
+        <div class="zone">
+            <div class="zone-header green">5️⃣ Продажа</div>
+            <div class="zone-items">
+                <div class="zone-item green">
+                    <span class="item-icon">📋</span> Досье на клиента
+                    <span class="item-sub">Полная история перед встречей</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item green">
+                    <span class="item-icon">🤝</span> Встреча / аудит
+                    <span class="item-sub">Коммерческий диалог</span>
+                </div>
+                <div class="zone-arrow">↓</div>
+                <div class="zone-item green" style="border: 1px solid var(--gold);">
+                    <span class="item-icon">⭐</span> Сделка
+                    <span class="item-sub">Новый проект / выручка</span>
+                </div>
+                <div class="zone-item yellow">
+                    <span class="item-icon">🔄</span> Пауза
+                    <span class="item-sub">→ Возврат в утепление</span>
+                </div>
+                <div class="zone-item red">
+                    <span class="item-icon">❌</span> Отказ
+                    <span class="item-sub">→ Архив (вернуться через 6 мес)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЗОНА 6: СИСТЕМА -->
+        <div class="zone">
+            <div class="zone-header black">6️⃣ Система</div>
+            <div class="zone-items">
+                <div class="zone-item black">
+                    <span class="item-icon">👤</span> Цифровой профиль
+                    <span class="item-sub">Единое хранилище знаний</span>
+                </div>
+                <div class="zone-item black">
+                    <span class="item-icon">📚</span> Библиотека материалов
+                    <span class="item-sub">Транскрипции, кейсы, PDF</span>
+                </div>
+                <div class="zone-item black">
+                    <span class="item-icon">🤖</span> ИИ-ассистент
+                    <span class="item-sub">Агенты для автоматизации</span>
+                </div>
+                <div class="zone-item black">
+                    <span class="item-icon">💡</span> Бэклог гипотез
+                    <span class="item-sub">Идеи на проверку</span>
+                </div>
+                <div class="zone-item black">
+                    <span class="item-icon">📊</span> Метрики
+                    <span class="item-sub">Дашборд KPI</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     ЖИЗНЕННЫЙ ПУТЬ КЛИЕНТА
+     ═══════════════════════════════════════ -->
+<section class="section" id="journey">
+    <div class="section-header">
+        <span class="section-tag tag-green">Фрейм 3</span>
+        <h2 class="section-title">🔄 Жизненный путь клиента</h2>
+        <p class="section-subtitle">Этапы воронки и действия на каждом</p>
+    </div>
+
+    <table class="journey-table">
+        <thead>
+            <tr>
+                <th></th>
+                <th>Знакомство</th>
+                <th>Первый контакт</th>
+                <th>Утепление</th>
+                <th>Продажа</th>
+                <th>Клиент</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="row-header">Действие клиента</td>
+                <td class="cell-blue">Эфир / конференция</td>
+                <td class="cell-blue">Читает сообщение</td>
+                <td class="cell-blue">Получает полезности</td>
+                <td class="cell-blue">Встреча / аудит</td>
+                <td class="cell-blue">Подписывает договор</td>
+            </tr>
+            <tr>
+                <td class="row-header">Наше действие</td>
+                <td class="cell-green">Собираем контакты</td>
+                <td class="cell-green">Ресерч + отправка</td>
+                <td class="cell-green">Контент / события</td>
+                <td class="cell-green">Досье + оффер</td>
+                <td class="cell-green">Старт работы</td>
+            </tr>
+            <tr>
+                <td class="row-header">Инструмент</td>
+                <td class="cell-yellow">CRM / Таблица</td>
+                <td class="cell-yellow">TG / Email + UTM</td>
+                <td class="cell-yellow">UTM / трекинг</td>
+                <td class="cell-yellow">AMO CRM</td>
+                <td class="cell-yellow">Договор</td>
+            </tr>
+            <tr>
+                <td class="row-header">Целевая метрика</td>
+                <td class="cell-orange">Кол-во контактов</td>
+                <td class="cell-orange">% ответов → <b>15%</b></td>
+                <td class="cell-orange">% переходов → <b>30%</b></td>
+                <td class="cell-orange">% встреч → <b>10%</b></td>
+                <td class="cell-orange">% сделок → <b>3%</b></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top: 40px;">
+        <h3 style="color: var(--white); margin-bottom: 16px;">Статусы контакта в CRM</h3>
+        <div class="statuses-grid">
+            <div class="status-badge"><span class="status-dot dot-gray"></span> Новый</div>
+            <div class="status-badge"><span class="status-dot dot-yellow"></span> В обработке</div>
+            <div class="status-badge"><span class="status-dot dot-orange"></span> Отправлено</div>
+            <div class="status-badge"><span class="status-dot dot-green"></span> Проявил интерес</div>
+            <div class="status-badge"><span class="status-dot dot-blue"></span> Не сейчас</div>
+            <div class="status-badge"><span class="status-dot dot-blue"></span> Нет ответа</div>
+            <div class="status-badge"><span class="status-dot dot-purple"></span> Утепление</div>
+            <div class="status-badge"><span class="status-dot dot-red"></span> Горячий</div>
+            <div class="status-badge"><span class="status-dot dot-green"></span> В продаже</div>
+            <div class="status-badge"><span class="status-dot dot-gold"></span> Клиент</div>
+            <div class="status-badge"><span class="status-dot dot-black"></span> Отказ / Архив</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     ПРОФИЛЬ КЛИЕНТА
+     ═══════════════════════════════════════ -->
+<section class="section" id="profile">
+    <div class="section-header">
+        <span class="section-tag tag-blue">Фрейм 4</span>
+        <h2 class="section-title">👤 Цифровой профиль клиента</h2>
+        <p class="section-subtitle">Шаблон карточки — 8 блоков данных по каждому контакту</p>
+    </div>
+
+    <div class="profile-grid">
+        <!-- Блок 1 -->
+        <div class="profile-block">
+            <div class="profile-block-header blue">👤 Блок 1: Базовые данные</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Имя</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Фамилия</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Должность</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Уровень</span><span class="field-value">□ C-level □ Директор □ Руководитель □ Спец</span></div>
+                <div class="profile-field"><span class="field-label">Email</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Телефон</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Telegram</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Premium TG</span><span class="field-value">□ Да □ Нет □ Не проверено</span></div>
+            </div>
+        </div>
+
+        <!-- Блок 2 -->
+        <div class="profile-block">
+            <div class="profile-block-header blue">🏢 Блок 2: Компания</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Название</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Домен / сайт</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Отрасль</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Размер</span><span class="field-value">□ до 50 □ 50-500 □ 500-5000 □ 5000+</span></div>
+                <div class="profile-field"><span class="field-label">Описание бизнеса</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Продукты</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Интересные факты</span><span class="field-value"></span></div>
+            </div>
+        </div>
+
+        <!-- Блок 3 -->
+        <div class="profile-block">
+            <div class="profile-block-header yellow">📜 Блок 3: История касаний</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Всего касаний</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Последнее касание</span><span class="field-value"></span></div>
+                <div class="profile-field" style="flex-direction: column; align-items: stretch;">
+                    <span class="field-label" style="margin-bottom: 8px;">Таблица касаний:</span>
+                    <table style="width: 100%; border-collapse: separate; border-spacing: 2px; font-size: 12px;">
+                        <tr style="background: var(--gray);">
+                            <th style="padding: 6px 8px; border-radius: 4px;">Дата</th>
+                            <th style="padding: 6px 8px; border-radius: 4px;">Канал</th>
+                            <th style="padding: 6px 8px; border-radius: 4px;">Что дали</th>
+                            <th style="padding: 6px 8px; border-radius: 4px;">Реакция</th>
+                        </tr>
+                        <tr><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td></tr>
+                        <tr><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td><td style="padding: 6px 8px; background: rgba(255,255,255,0.03); border-radius: 4px;">&nbsp;</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Блок 4 -->
+        <div class="profile-block">
+            <div class="profile-block-header yellow">💼 Блок 4: CRM данные</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Сделки в AMO</span><span class="field-value">□ Да □ Нет</span></div>
+                <div class="profile-field"><span class="field-label">Названия сделок</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Теги</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Комментарии</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Что в ТЗ</span><span class="field-value"></span></div>
+            </div>
+        </div>
+
+        <!-- Блок 5 -->
+        <div class="profile-block">
+            <div class="profile-block-header orange">📊 Блок 5: Поведение</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Переходы по ссылкам</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Мероприятия</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Сигналы интереса</span><span class="field-value"></span></div>
+            </div>
+        </div>
+
+        <!-- Блок 6 -->
+        <div class="profile-block">
+            <div class="profile-block-header orange">🏦 Блок 6: Social Debt</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Полезностей дано</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Уровень долга</span><span class="field-value">□ Низкий (1-2) □ Средний (3-4) □ Высокий (5+)</span></div>
+            </div>
+        </div>
+
+        <!-- Блок 7 -->
+        <div class="profile-block">
+            <div class="profile-block-header green">🎯 Блок 7: Релевантность</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Наши продукты</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Кейсы для показа</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Потенциальный бюджет</span><span class="field-value">□ до 500к □ 500к-2М □ 2М-10М □ 10М+</span></div>
+                <div class="profile-field"><span class="field-label">Срочность</span><span class="field-value">□ Срочно □ Планирует □ Изучает □ Неизвестно</span></div>
+            </div>
+        </div>
+
+        <!-- Блок 8 -->
+        <div class="profile-block">
+            <div class="profile-block-header green">📌 Блок 8: Статус и план</div>
+            <div class="profile-block-body">
+                <div class="profile-field"><span class="field-label">Текущий статус</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Приоритет</span><span class="field-value">□ Высокий □ Средний □ Низкий</span></div>
+                <div class="profile-field"><span class="field-label">Следующее действие</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Дата касания</span><span class="field-value"></span></div>
+                <div class="profile-field"><span class="field-label">Ответственный</span><span class="field-value"></span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     СЦЕНАРИИ СООБЩЕНИЙ
+     ═══════════════════════════════════════ -->
+<section class="section" id="scenarios">
+    <div class="section-header">
+        <span class="section-tag tag-purple">Фрейм 5</span>
+        <h2 class="section-title">✉️ Сценарии первых сообщений</h2>
+        <p class="section-subtitle">7 готовых шаблонов для разных ситуаций</p>
+    </div>
+
+    <!-- Матрица выбора -->
+    <table class="matrix-table">
+        <thead>
+            <tr>
+                <th>Был на эфире?</th>
+                <th>История в CRM?</th>
+                <th>→ Сценарий</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Да</td><td>Нет</td><td>→ Сценарий 1</td></tr>
+            <tr><td>Нет (регистрировался)</td><td>Нет</td><td>→ Сценарий 2</td></tr>
+            <tr><td>Да</td><td>Да (старая сделка)</td><td>→ Сценарий 3</td></tr>
+            <tr><td>Да</td><td>Коллега — клиент</td><td>→ Сценарий 4</td></tr>
+            <tr><td>Нет (холодный)</td><td>Нет</td><td>→ Сценарий 5</td></tr>
+            <tr><td>Повторное касание</td><td>Был диалог</td><td>→ Сценарий 6</td></tr>
+            <tr><td>Повторное касание</td><td>Не реагирует</td><td>→ Сценарий 7</td></tr>
+        </tbody>
+    </table>
+
+    <!-- Карточки сценариев -->
+    <div class="scenarios-grid">
+        <!-- Сценарий 1 -->
+        <div class="scenario-card">
+            <div class="scenario-header blue">📨 Сценарий 1: Был на эфире, нет истории</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Видел тебя на нашем эфире — спасибо, что был.
+Мы сделали выжимку с ключевыми тезисами: [ссылка]
+
+Кстати, знаю что у [Компания] есть [факт] —
+можем сделать быстрый аудит. Как смотришь?</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Контекст (эфир)</div>
+                    <div class="work-item">✅ Полезность (тезисы)</div>
+                    <div class="work-item">✅ Персонализация (факт о компании)</div>
+                    <div class="work-item">✅ Мягкий оффер (аудит)</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 2 -->
+        <div class="scenario-card">
+            <div class="scenario-header purple">📨 Сценарий 2: Не пришёл, но регистрировался</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Ты регистрировался на эфир [название] —
+жаль, что не получилось прийти.
+
+Вот запись + тезисы: [ссылка]
+
+Там был разбор кейсов именно в [отрасль] —
+думаю, будет полезно.</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Нет давления</div>
+                    <div class="work-item">✅ Только полезность</div>
+                    <div class="work-item">✅ Накапливаем Social Debt</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 3 -->
+        <div class="scenario-card">
+            <div class="scenario-header yellow">📨 Сценарий 3: Есть старая сделка</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Давно не общались — рад видеть на эфире.
+Вот тезисы: [ссылка]
+
+С тех пор как мы обсуждали [тема] — рынок
+сильно изменился, появились новые подходы
+которые снижают стоимость.
+Расскажу без обязательств?</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Ссылка на историю</div>
+                    <div class="work-item">✅ Закрываем старое возражение (бюджет)</div>
+                    <div class="work-item">✅ «Без обязательств» снимает давление</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 4 -->
+        <div class="scenario-card">
+            <div class="scenario-header green">📨 Сценарий 4: Коллега — наш клиент</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Мы уже работали с командой [Компания] —
+делали [суть проекта]. Знакомы со спецификой.
+
+Вот тезисы эфира — там релевантный блок: [ссылка]
+
+Можем показать что делали —
+иногда помогает сэкономить время на старте.</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Социальное доказательство</div>
+                    <div class="work-item">✅ Польза через кейс коллег</div>
+                    <div class="work-item">✅ Ненавязчивый оффер</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 5 -->
+        <div class="scenario-card">
+            <div class="scenario-header orange">📨 Сценарий 5: Холодный контакт</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Я из QSOFT — цифровизация [отрасль],
+работали с [кейс в отрасли].
+
+Провели эфир по [тема] —
+вот выжимка: [ссылка]
+
+Если откликается — рад пообщаться.</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Кто мы — коротко</div>
+                    <div class="work-item">✅ Доказательство через кейс</div>
+                    <div class="work-item">✅ Открытый финал без давления</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 6 -->
+        <div class="scenario-card">
+            <div class="scenario-header purple">📨 Сценарий 6: Приглашение на мероприятие</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Помнишь, писал после эфира — ты говорил
+что тема актуальная, но пока не время.
+
+У нас через 2 недели бизнес-завтрак
+по [тема] — человек 15,
+формат живого разбора кейсов.
+
+Есть пара мест — будешь?</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Ссылка на прошлый контакт</div>
+                    <div class="work-item">✅ Эксклюзивность (15 человек)</div>
+                    <div class="work-item">✅ Прямой вопрос</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сценарий 7 -->
+        <div class="scenario-card">
+            <div class="scenario-header orange">📨 Сценарий 7: Экспертное касание</div>
+            <div class="scenario-body">
+                <div class="scenario-label">Шаблон сообщения</div>
+                <div class="scenario-template">[Имя], привет!
+
+Зашёл на ваш сайт — заметил [интересная фича].
+Не часто такое вижу.
+
+Мы исследуем UX-решения в [отрасль] —
+можешь рассказать как это работает
+и что даёт? Чисто из интереса.</div>
+                <div class="scenario-label">Что работает</div>
+                <div class="scenario-works">
+                    <div class="work-item">✅ Ничего не продаём</div>
+                    <div class="work-item">✅ Поднимаем его как эксперта</div>
+                    <div class="work-item">✅ Показываем что изучали компанию</div>
+                    <div class="work-item">✅ Завязываем диалог</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Чеклист перед отправкой -->
+    <div style="margin-top: 48px;">
+        <div class="checklist">
+            <h4>✅ Чеклист перед отправкой сообщения</h4>
+            <div class="checklist-item"><div class="checklist-box"></div> Имя написано правильно</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Компания указана верно</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Контекст (эфир/мероприятие) совпадает</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Есть конкретная полезность (ссылка/материал)</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Есть персонализация (факт о компании)</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Длина: не больше 5-6 предложений</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Нет шаблонных фраз («рады предложить вам»)</div>
+            <div class="checklist-item"><div class="checklist-box"></div> В ссылку добавлена UTM-метка</div>
+            <div class="checklist-item"><div class="checklist-box"></div> Занесено в CRM: дата / канал / что отправили</div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     БИБЛИОТЕКА МАТЕРИАЛОВ
+     ═══════════════════════════════════════ -->
+<section class="section" id="library">
+    <div class="section-header">
+        <span class="section-tag tag-green">Фрейм 6</span>
+        <h2 class="section-title">📚 Библиотека материалов</h2>
+        <p class="section-subtitle">Каталог контента для отправки клиентам</p>
+    </div>
+
+    <table class="lib-table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Тип</th>
+                <th>Отрасли</th>
+                <th>ЦА</th>
+                <th>Когда использовать</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Эфир «Цифровизация ритейла»</td><td>Эфир</td><td>Ритейл, E-com</td><td>CTO, CMO</td><td>Первое касание</td></tr>
+            <tr><td>Кейс «Глобус»</td><td>Кейс</td><td>Ритейл</td><td>CEO, CTO</td><td>Продажа</td></tr>
+            <tr><td>Подкаст «Тренды 2025»</td><td>Подкаст</td><td>Все отрасли</td><td>Владельцы</td><td>Утепление</td></tr>
+            <tr><td>Кейс «E-commerce для производителей»</td><td>Кейс</td><td>Производство</td><td>CMO, CTO</td><td>Продажа</td></tr>
+        </tbody>
+    </table>
+
+    <div class="card-template">
+        <h4>📄 Шаблон карточки материала</h4>
+        <div class="tmpl-field"><span class="tmpl-icon">📄</span><span class="tmpl-label">Название</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">🏷️</span><span class="tmpl-label">Тип</span><span class="tmpl-value">□ Эфир □ Кейс □ Подкаст □ Статья</span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">📅</span><span class="tmpl-label">Дата</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">👥</span><span class="tmpl-label">Спикеры</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">🏭</span><span class="tmpl-label">Отрасли</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">🎯</span><span class="tmpl-label">ЦА</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">📝</span><span class="tmpl-label">Тезис 1</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">📝</span><span class="tmpl-label">Тезис 2</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">📝</span><span class="tmpl-label">Тезис 3</span><span class="tmpl-value"></span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">🔗</span><span class="tmpl-label">Ссылки</span><span class="tmpl-value">[Видео] [PDF] [Тезисы]</span></div>
+        <div class="tmpl-field"><span class="tmpl-icon">💬</span><span class="tmpl-label">Как презентовать</span><span class="tmpl-value">«_____________________»</span></div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     ИИ-АГЕНТЫ
+     ═══════════════════════════════════════ -->
+<section class="section" id="agents">
+    <div class="section-header">
+        <span class="section-tag tag-red">Фрейм 7</span>
+        <h2 class="section-title">🤖 ИИ-агенты (ТЗ на автоматизацию)</h2>
+        <p class="section-subtitle">5 агентов для ускорения работы с клиентами</p>
+    </div>
+
+    <table class="agents-priority-table">
+        <thead>
+            <tr>
+                <th>Агент</th>
+                <th>Приоритет</th>
+                <th>Срок</th>
+                <th>Ответственный</th>
+                <th>Ожидаемый эффект</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Сбор данных по клиенту</td><td>⭐⭐⭐ Высокий</td><td>2-3 недели</td><td>Пантелей</td><td>Ресерч: 30 мин → 5 мин</td></tr>
+            <tr><td>Генерация сообщений</td><td>⭐⭐⭐ Высокий</td><td>3-4 недели</td><td>Скибла</td><td>Написание: 20 мин → 2 мин</td></tr>
+            <tr><td>Анализ эфиров</td><td>⭐⭐ Средний</td><td>1 неделя</td><td>Настя</td><td>Обработка: 2 ч → 10 мин</td></tr>
+            <tr><td>Матчинг продуктов</td><td>⭐⭐ Средний</td><td>2 недели</td><td>Пантелей</td><td>Релевантность офферов +40%</td></tr>
+            <tr><td>Досье к мероприятиям</td><td>⭐ Низкий</td><td>1 неделя</td><td>Скибла</td><td>Авто-подготовка к ивентам</td></tr>
+        </tbody>
+    </table>
+
+    <div class="agents-grid">
+        <!-- Агент 1 -->
+        <div class="agent-card">
+            <div class="agent-header" style="background: var(--red-light);">
+                🤖 Агент 1: Сбор данных
+                <span class="priority-badge">⭐⭐⭐ 2-3 нед</span>
+            </div>
+            <div class="agent-body">
+                <div class="agent-field"><div class="agent-field-label">Задача</div><div class="agent-field-value">Автоматически собирать данные о клиенте по email/домену</div></div>
+                <div class="agent-field"><div class="agent-field-label">Входные данные</div><div class="agent-field-value">Имя, email, домен, должность</div></div>
+                <div class="agent-field"><div class="agent-field-label">Что делает</div><div class="agent-field-value">1. Анализ сайта компании<br>2. Поиск в CRM (сделки, теги)<br>3. Открытые источники (LinkedIn)<br>4. Формирование сводки</div></div>
+                <div class="agent-field"><div class="agent-field-label">Выход</div><div class="agent-field-value">Профиль клиента в JSON/тексте</div></div>
+                <div class="agent-field"><div class="agent-field-label">Интеграции</div><div class="agent-field-value">AMO CRM API, публичные сайты, LinkedIn API</div></div>
+                <div class="agent-effect">⚡ Эффект: ресерч с 30 минут → 5 минут</div>
+            </div>
+        </div>
+
+        <!-- Агент 2 -->
+        <div class="agent-card">
+            <div class="agent-header" style="background: var(--red-light);">
+                🤖 Агент 2: Генерация сообщений
+                <span class="priority-badge">⭐⭐⭐ 3-4 нед</span>
+            </div>
+            <div class="agent-body">
+                <div class="agent-field"><div class="agent-field-label">Задача</div><div class="agent-field-value">Генерировать персонализированные черновики писем</div></div>
+                <div class="agent-field"><div class="agent-field-label">Входные данные</div><div class="agent-field-value">Профиль клиента + история касаний + цель сообщения + доступные материалы</div></div>
+                <div class="agent-field"><div class="agent-field-label">Что делает</div><div class="agent-field-value">1. Анализ контекста<br>2. Подбор материала из библиотеки<br>3. Генерация текста по шаблону<br>4. Рекомендации по тону</div></div>
+                <div class="agent-field"><div class="agent-field-label">Выход</div><div class="agent-field-value">Черновик сообщения + прикреплённые материалы</div></div>
+                <div class="agent-field"><div class="agent-field-label">Важно</div><div class="agent-field-value">Человек ВСЕГДА верифицирует перед отправкой</div></div>
+                <div class="agent-effect">⚡ Эффект: написание с 20 минут → 2 минуты</div>
+            </div>
+        </div>
+
+        <!-- Агент 3 -->
+        <div class="agent-card">
+            <div class="agent-header" style="background: var(--yellow-dark); color: var(--black);">
+                🤖 Агент 3: Анализ эфиров
+                <span class="priority-badge" style="background: rgba(0,0,0,0.15);">⭐⭐ 1 нед</span>
+            </div>
+            <div class="agent-body">
+                <div class="agent-field"><div class="agent-field-label">Задача</div><div class="agent-field-value">Транскрибировать и анализировать записи эфиров</div></div>
+                <div class="agent-field"><div class="agent-field-label">Входные данные</div><div class="agent-field-value">Аудио/видео запись эфира</div></div>
+                <div class="agent-field"><div class="agent-field-label">Выход</div><div class="agent-field-value">Транскрипция + 3-5 тезисов + рекомендации по применению</div></div>
+                <div class="agent-field"><div class="agent-field-label">Интеграции</div><div class="agent-field-value">AssemblyAI, хранилище материалов</div></div>
+                <div class="agent-effect">⚡ Эффект: обработка эфира с 2 часов → 10 минут</div>
+            </div>
+        </div>
+
+        <!-- Агент 4 -->
+        <div class="agent-card">
+            <div class="agent-header" style="background: var(--yellow-dark); color: var(--black);">
+                🤖 Агент 4: Матчинг продуктов
+                <span class="priority-badge" style="background: rgba(0,0,0,0.15);">⭐⭐ 2 нед</span>
+            </div>
+            <div class="agent-body">
+                <div class="agent-field"><div class="agent-field-label">Задача</div><div class="agent-field-value">Подбирать наши продукты и кейсы под конкретного клиента</div></div>
+                <div class="agent-field"><div class="agent-field-label">Входные данные</div><div class="agent-field-value">Профиль клиента (отрасль, размер, боли)</div></div>
+                <div class="agent-field"><div class="agent-field-label">Выход</div><div class="agent-field-value">Рейтинг продуктов (1-10) + кейсы из отрасли + вопросы для диагностики</div></div>
+                <div class="agent-effect">⚡ Эффект: релевантность офферов +40%</div>
+            </div>
+        </div>
+
+        <!-- Агент 5 -->
+        <div class="agent-card">
+            <div class="agent-header" style="background: var(--blue);">
+                🤖 Агент 5: Досье к мероприятиям
+                <span class="priority-badge">⭐ 1 нед</span>
+            </div>
+            <div class="agent-body">
+                <div class="agent-field"><div class="agent-field-label">Задача</div><div class="agent-field-value">Формировать краткие досье на участников перед мероприятием</div></div>
+                <div class="agent-field"><div class="agent-field-label">Входные данные</div><div class="agent-field-value">Список зарегистрированных + тема мероприятия</div></div>
+                <div class="agent-field"><div class="agent-field-label">Выход</div><div class="agent-field-value">PDF-досье: история касаний, интересы, вопросы, кейсы</div></div>
+                <div class="agent-effect">⚡ Эффект: подготовка к ивенту автоматически</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     МЕТРИКИ
+     ═══════════════════════════════════════ -->
+<section class="section" id="metrics">
+    <div class="section-header">
+        <span class="section-tag tag-blue">Фрейм 8А</span>
+        <h2 class="section-title">📊 Метрики проекта</h2>
+        <p class="section-subtitle">KPI на каждом этапе воронки</p>
+    </div>
+
+    <table class="metrics-table">
+        <thead>
+            <tr>
+                <th>Метрика</th>
+                <th>Факт</th>
+                <th>Цель</th>
+                <th>Δ</th>
+                <th>Комментарий</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Новые контакты / месяц</td><td>—</td><td class="goal">200+</td><td></td><td></td></tr>
+            <tr><td>Обработано в 3 дня</td><td>—</td><td class="goal">90%</td><td></td><td></td></tr>
+            <tr><td>Переходы по ссылкам</td><td>—</td><td class="goal">30%</td><td></td><td></td></tr>
+            <tr><td>Ответы на 1-е сообщение</td><td>—</td><td class="goal">15%</td><td></td><td></td></tr>
+            <tr><td>Конверсия в встречу / аудит</td><td>—</td><td class="goal">10%</td><td></td><td></td></tr>
+            <tr><td>Конверсия в сделку</td><td>—</td><td class="goal">3%</td><td></td><td></td></tr>
+            <tr><td>Время на подготовку сообщения</td><td>—</td><td class="goal">&lt;5 мин</td><td></td><td></td></tr>
+        </tbody>
+    </table>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     RACI
+     ═══════════════════════════════════════ -->
+<section class="section" id="raci">
+    <div class="section-header">
+        <span class="section-tag tag-purple">Фрейм 8Б</span>
+        <h2 class="section-title">👥 RACI матрица</h2>
+        <p class="section-subtitle">Кто за что отвечает в проекте</p>
+    </div>
+
+    <table class="raci-table">
+        <thead>
+            <tr>
+                <th>Задача</th>
+                <th>Владелец проекта</th>
+                <th>Лёша / Добряков</th>
+                <th>Скибла / Пантелей</th>
+                <th>Гендиректор</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Обработка контактов</td><td class="raci-a">A</td><td class="raci-r">R</td><td class="raci-i">I</td><td class="raci-i">I</td></tr>
+            <tr><td>Написание сообщений</td><td class="raci-a">A</td><td class="raci-r">R</td><td class="raci-i">I</td><td class="raci-i">I</td></tr>
+            <tr><td>Описание процессов</td><td class="raci-r">R</td><td class="raci-i">I</td><td class="raci-c">C</td><td class="raci-c">C</td></tr>
+            <tr><td>Разработка ИИ-агентов</td><td class="raci-a">A</td><td class="raci-i">I</td><td class="raci-r">R</td><td class="raci-i">I</td></tr>
+            <tr><td>Метрики и отчётность</td><td class="raci-r">R</td><td class="raci-i">I</td><td class="raci-i">I</td><td class="raci-a">A</td></tr>
+            <tr><td>Библиотека материалов</td><td class="raci-a">A</td><td class="raci-c">C</td><td class="raci-r">R</td><td class="raci-i">I</td></tr>
+        </tbody>
+    </table>
+
+    <div class="raci-legend">
+        <span><strong class="raci-r">R</strong> = Responsible (делает)</span>
+        <span><strong class="raci-a">A</strong> = Accountable (отвечает)</span>
+        <span><strong class="raci-c">C</strong> = Consulted (советует)</span>
+        <span><strong class="raci-i">I</strong> = Informed (в курсе)</span>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════
+     БЭКЛОГ ГИПОТЕЗ
+     ═══════════════════════════════════════ -->
+<section class="section" id="backlog">
+    <div class="section-header">
+        <span class="section-tag tag-yellow">Фрейм 8В</span>
+        <h2 class="section-title">💡 Бэклог гипотез</h2>
+        <p class="section-subtitle">Все идеи, гипотезы, задачи — сюда</p>
+    </div>
+
+    <div class="backlog-grid">
+        <!-- Идеи -->
+        <div class="backlog-column">
+            <div class="backlog-col-header yellow">💡 Идеи</div>
+            <div class="backlog-items">
+                <div class="backlog-item">Домен → ИИ → автоматическая сводка по компании</div>
+                <div class="backlog-item">Авто-сегментация клиентов по поведению (клики, ответы)</div>
+                <div class="backlog-item">Умный поиск по базе материалов для менеджера</div>
+                <div class="backlog-item">Авто-UTM при создании ссылки для отправки</div>
+                <div class="backlog-item">Видео-приветствие в первое сообщение</div>
+            </div>
+        </div>
+
+        <!-- В оценке -->
+        <div class="backlog-column">
+            <div class="backlog-col-header orange">🔍 В оценке</div>
+            <div class="backlog-items">
+                <div class="backlog-item">Агент сбора данных — оцениваем техническую сложность и стоимость</div>
+                <div class="backlog-item">Авто-досье перед мероприятием — нужна интеграция с календарём</div>
+            </div>
+        </div>
+
+        <!-- В работе -->
+        <div class="backlog-column">
+            <div class="backlog-col-header green">✅ В работе</div>
+            <div class="backlog-items">
+                <div class="backlog-item">UTM-трекинг ссылок — настройка Bitly / Яндекс Метрика</div>
+                <div class="backlog-item">Транскрибация эфиров — тестируем AssemblyAI</div>
+                <div class="backlog-item">Карточка профиля клиента — заполняем первые контакты</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Регламент обновлений -->
+    <div style="margin-top: 48px;">
+        <div class="checklist">
+            <h4>📋 Регламент обновления доски</h4>
+            <div class="checklist-item"><div class="checklist-box"></div> <b>После каждого мероприятия (Лёша/Добряков):</b> Добавить контакты, обновить статусы в CRM</div>
+            <div class="checklist-item"><div class="checklist-box"></div> <b>После каждого эфира (Настя):</b> Добавить карточку материала, загрузить транскрибацию, сверстать PDF</div>
+            <div class="checklist-item"><div class="checklist-box"></div> <b>Еженедельно (Владелец проекта):</b> Обновить метрики, перенести идеи из бэклога, проверить приоритеты</div>
+            <div class="checklist-item"><div class="checklist-box"></div> <b>По мере появления (Все):</b> Добавлять идеи в бэклог стикером</div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+    <p>QSOFT — Системный аккаунтинг клиентов © 2025</p>
+    <p style="margin-top: 8px;">Дата создания: _________ | Последнее обновление: _________</p>
+</footer>
+
+<!-- Smooth scroll -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Active nav highlight
+    const sections = document.querySelectorAll('.section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (pageYOffset >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
